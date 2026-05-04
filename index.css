@@ -1,0 +1,226 @@
+/* index.css — Global styles
+   These apply to the ENTIRE app, loaded once in main.jsx
+
+   CSS Variables (Design Tokens) — define your color palette ONCE here.
+   If you want to change the accent color across the whole site,
+   you only change it in ONE place — here.
+*/
+
+/* Google Fonts import (backup if index.html link fails) */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+/* CSS Reset — removes browser default margins/paddings that differ across Chrome, Firefox etc */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Design tokens — your entire color system lives here */
+:root {
+  --bg: #0a0a0f;           /* Main background */
+  --surface: #13131a;      /* Cards, elevated surfaces */
+  --card: #16161f;         /* Project cards */
+  --border: #1e1e2a;       /* Subtle borders */
+  --border-hover: #3a3a52; /* Borders on hover */
+
+  --accent: #7c6eea;       /* Primary brand color — purple */
+  --accent2: #4ecdc4;      /* Secondary — teal */
+  --accent3: #ff6b6b;      /* Highlight — coral */
+
+  --text: #f0eeff;         /* Primary text */
+  --muted: #7a7a9a;        /* Secondary text, labels */
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;   /* Headings — has personality */
+  --font-body: 'DM Sans', sans-serif;   /* Body — clean and readable */
+  --font-mono: 'DM Mono', monospace;    /* Code, labels */
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+}
+
+/* Base styles */
+html {
+  /* smooth-scroll makes anchor links (#projects) animate smoothly */
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  /* Prevents horizontal scroll on mobile */
+  overflow-x: hidden;
+  /* Custom scrollbar for aesthetics */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Custom scrollbar for Chrome */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* Links — remove default blue underline */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Images — prevent overflow */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================
+   UTILITY CLASSES
+   Small reusable classes used across components
+   ========================================== */
+
+/* Section container — centers content and limits max width */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Section wrapper — consistent vertical spacing between sections */
+.section {
+  padding: 5rem 0;
+}
+
+/* Section label (the small "01 — about" text above headings) */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.section-label span {
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+/* Section heading */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem); /* clamp = responsive font size */
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+/* Tech stack pill/tag */
+.tag {
+  display: inline-block;
+  background: rgba(124, 110, 234, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(124, 110, 234, 0.2);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+}
+.tag.teal {
+  background: rgba(78, 205, 196, 0.1);
+  color: var(--accent2);
+  border-color: rgba(78, 205, 196, 0.2);
+}
+.tag.coral {
+  background: rgba(255, 107, 107, 0.1);
+  color: var(--accent3);
+  border-color: rgba(255, 107, 107, 0.2);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Fade-in animation — used for scroll reveal */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* Responsive — mobile adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+  .section {
+    padding: 3.5rem 0;
+  }
+}
